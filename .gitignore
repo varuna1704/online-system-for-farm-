@@ -1,0 +1,37 @@
+﻿# Environment & credentials - NEVER commit these
+.env
+Config.php
+
+# Temporary fix workspace
+online_farm_fixes/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# PHP logs
+error_log
+*.log
+
+# Uploaded files (if any dynamic uploads added later)
+uploads/
+
+# Compiled/temp
+*.cache
+
+# Local PostgreSQL recovery/runtime files
+pgdata_local/
+pgsql16_extract_root/
+pgsql16_extracted/
+postgresql-16.13-1-windows-x64.exe
+tmp_postgresql16_pkg/
+tmp_postgresql16_pkg.zip
+pgsql16_server.log
+scripts/start_postgres.bat
+scripts/stop_postgres.bat
