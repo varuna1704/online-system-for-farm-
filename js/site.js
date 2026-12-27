@@ -30,6 +30,31 @@
     next.click();
   });
 
+  // Map of India: say which state is under the pointer, and light up its twin in the list of names.
+  document.querySelectorAll('.india').forEach((map) => {
+    const note = map.querySelector('.india-note');
+    const states = [...map.querySelectorAll('a[data-state]')];
+    const names = [...document.querySelectorAll('.state-names a[data-state]')];
+    const home = states.find((a) => a.hasAttribute('aria-current'));
+    const tell = (a) => {
+      if (!a) { note.textContent = matchMedia('(hover:hover)').matches ? 'Point at a state, then click to open it.' : 'Tap a state to open it.'; return; }
+      const line = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
+      note.replaceChildren(line('strong', a.dataset.name), line('span', `${a.dataset.count} crops`));
+      if (a.dataset.few) note.append(line('span', `Local: ${a.dataset.few}`));
+    };
+    const light = (code) => {
+      [...states, ...names].forEach((a) => a.classList.toggle('lit', a.dataset.state === code));
+      tell(states.find((a) => a.dataset.state === code) ?? home);
+    };
+    [...states, ...names].forEach((a) => {
+      a.addEventListener('pointerenter', () => light(a.dataset.state));
+      a.addEventListener('pointerleave', () => light(''));
+      a.addEventListener('focus', () => light(a.dataset.state));
+      a.addEventListener('blur', () => light(''));
+    });
+    tell(home);
+  });
+
   // A photo that can't load leaves a plain tinted panel instead of a broken icon.
   const blank = (img) => img.classList.add('missing');
   document.querySelectorAll('img').forEach((img) => {
