@@ -1,287 +1,59 @@
-# Online Farm System
+# Online Farm
 
-Online Farm System is a PHP and PostgreSQL based web application for farmers. It combines agriculture information modules with a simple fertilizer shopping workflow so users can explore crops, vegetables, fruits, fertilizers, and complete basic cart and checkout actions in one place.
+A free library of 2,299 farm plants: when to sow them, where they grow in India and the world, and the soil, rain and warmth they need. 494 are Indian crops with states, from rice to crops of a few villages. Built with PHP 8.1+. No framework.
 
-## Project Overview
-
-This project was built to support farmers with:
-
-- Agriculture information and guidance
-- Crop, vegetable, and fruit browsing
-- Fertilizer product management
-- Cart and checkout workflow
-- User registration and login
-- Admin-side fertilizer product handling
-
-## Technologies Used
-
-- PHP
-- PostgreSQL
-- HTML5
-- CSS3
-- JavaScript
-- Font Awesome
-- Windows batch scripts for local server startup
-
-## Tech Stack Details
-
-- Backend: PHP
-- Database: PostgreSQL
-- Frontend: HTML, CSS, JavaScript
-- Icons: Font Awesome CDN
-- Local server: PHP built-in server via `scripts/start_server.bat`
-- Environment config: optional `.env` file loaded by `includes/con_pg.php`
-
-## Main Modules
-
-- Authentication: `pages/user_reg.php`, `pages/user_login.php`, `includes/auth.php`, `pages/logout.php`
-- Public pages: `pages/homepage.php`, `pages/about_us.php`, `pages/contact_us.php`, `pages/help.php`
-- User landing and dashboard: `pages/welcome.php`, `pages/farmer_dashboard.php`
-- Agro information section: `pages/agroinfo.php`, `pages/crop_insights.php`
-- Crop pages: `pages/Crop.php`, `pages/c1.php`, `pages/c2.php`, `pages/c3.php`
-- Vegetable pages: `pages/vegetable.php`, `pages/v1ladyfinger.php`, `pages/v2potato.php`, `pages/v3califlower.php`
-- Fruit pages: `pages/Fruit.php`, `pages/f1.php`, `pages/f2.php`, `pages/f3.php`
-- Fertilizer store: `pages/fertilizer_hub.php`, `pages/fertilizer.php`, `pages/cart_fert.php`, `pages/checkout.php`
-- Admin panel: `pages/admin.php`
-- Shared includes: `includes/`
-- Stylesheets: `css/`
-- Scripts: `js/`
-- Images: `images/`
-- Documents: `documents/`
-- Database files: `database/postgres.sql`, `database/migrations.sql`
-
-## Key Features
-
-- New user registration and existing user login
-- Session-based user access
-- Farmer dashboard with quick navigation
-- Agro information dashboard for crops, vegetables, fruits, and fertilizer pages
-- Fertilizer product listing with add-to-cart option
-- Cart quantity update and item removal
-- Checkout page for placing orders
-- Admin page for adding, editing, and deleting fertilizer products
-- PostgreSQL-backed storage for users, products, cart, and home page data
-
-## Database Tables Used
-
-The project database includes tables such as:
-
-- `users`
-- `products`
-- `cart`
-- `home`
-- `crop`
-- `fruit`
-- `admin`
-
-## Project Flow
-
-1. The user opens the website from `index.php`, which redirects to `pages/homepage.php`.
-2. A new user registers through `pages/user_reg.php`.
-3. An existing user logs in through `pages/user_login.php`.
-4. After login, the user is redirected to `pages/welcome.php`.
-5. From the welcome page, the user can open Agro Info, Fertilizer, or Cart modules.
-6. In `pages/agroinfo.php`, the user can explore crop, vegetable, fruit, fertilizer, and dashboard sections.
-7. In `pages/Crop.php`, `pages/vegetable.php`, and `pages/Fruit.php`, the user browses agricultural categories and detailed pages.
-8. In `pages/fertilizer_hub.php`, the user gets quick access to fertilizer products, cart, and admin options.
-9. In `pages/fertilizer.php`, the user views fertilizer products and adds them to the cart.
-10. In `pages/cart_fert.php`, the user can update quantity, remove items, or continue to checkout.
-11. In `pages/checkout.php`, the user enters order details and completes the order process.
-12. In `pages/admin.php`, the admin manages fertilizer products by adding, updating, and deleting them.
-
-
-## Frontend Screenshots
-
-### Public Pages
-
-| Homepage | About Us |
+| India by state | A growing guide |
 |---|---|
-| ![Homepage](images/screenshots/homepage.png) | ![About Us](images/screenshots/about-us.png) |
+| ![States](images/screenshots/states.png) | ![Wheat](images/screenshots/wheat.png) |
 
-| Contact Us | Help |
-|---|---|
-| ![Contact Us](images/screenshots/contact-us.png) | ![Help](images/screenshots/help.png) |
+## Put it online with Vercel
 
-| Contact Redirect | Index Redirect |
-|---|---|
-| ![Contact Redirect](images/screenshots/contact.png) | ![Index Redirect](images/screenshots/index.png) |
+The library needs no database and no settings.
 
-### Authentication And User Flow
+1. Push this folder to GitHub.
+2. Open https://vercel.com/new and sign in with GitHub.
+3. Import the repository and press **Deploy**. Leave every setting as it is.
 
-| User Login | User Registration |
-|---|---|
-| ![User Login](images/screenshots/user-login.png) | ![User Registration](images/screenshots/user-reg.png) |
+In a minute or two Vercel gives you a public address that anyone can open. Each later push to GitHub updates the site. Add your own domain in the project's Settings, under Domains.
 
-| Welcome | Farmer Dashboard |
-|---|---|
-| ![Welcome](images/screenshots/welcome.png) | ![Farmer Dashboard](images/screenshots/farmer-dashboard.png) |
+If your address asks visitors to log in to Vercel, open Settings, then Deployment Protection, and turn off Vercel Authentication.
 
-| Logout Redirect | Legacy Registration Redirect |
-|---|---|
-| ![Logout Redirect](images/screenshots/logout.png) | ![Legacy Registration Redirect](images/screenshots/regis.png) |
+## Turn on the fertilizer shop (optional)
 
-### Agro Information Pages
+Accounts, the cart and orders stay hidden until a database is connected.
 
-| Agro Info | Crop Insights |
-|---|---|
-| ![Agro Info](images/screenshots/agroinfo.png) | ![Crop Insights](images/screenshots/crop-insights.png) |
+1. Create a PostgreSQL database, for example at Neon or Supabase, and run `database/schema.sql` on it.
+2. In Vercel, add an environment variable `DATABASE_URL` with its connection string, ending in `?sslmode=require`.
+3. Redeploy. The shop and Sign in appear in the menu.
 
-| Crop Listing | Crop Detail C1 |
-|---|---|
-| ![Crop Listing](images/screenshots/crop.png) | ![Crop Detail C1](images/screenshots/c1.png) |
+Create an account on the site, then make it a shop manager from your computer, with the same `DATABASE_URL` in a `.env` file:
 
-| Crop Detail C2 | Crop Detail C3 |
-|---|---|
-| ![Crop Detail C2](images/screenshots/c2.png) | ![Crop Detail C3](images/screenshots/c3.png) |
+    php scripts/account.php manager YOUR_USERNAME
 
-### Vegetable And Fruit Pages
+`php scripts/account.php password USERNAME` sets a new password for anyone.
 
-| Vegetable Listing | Ladyfinger Detail |
-|---|---|
-| ![Vegetable Listing](images/screenshots/vegetable.png) | ![Ladyfinger Detail](images/screenshots/v1ladyfinger.png) |
+## Run it on your computer
 
-| Potato Detail | Cauliflower Detail |
-|---|---|
-| ![Potato Detail](images/screenshots/v2potato.png) | ![Cauliflower Detail](images/screenshots/v3califlower.png) |
+    php -S localhost:8080 -t . api/index.php
 
-| Fruit Listing | Fruit Detail F1 |
-|---|---|
-| ![Fruit Listing](images/screenshots/fruit.png) | ![Fruit Detail F1](images/screenshots/f1.png) |
+On Windows with XAMPP, run `scripts\start_server.bat`. For the shop, first remove the `;` before `extension=pgsql` in `C:\xampp\php\php.ini`, and copy `.env.example` to `.env` with your database details.
 
-| Fruit Detail F2 | Fruit Detail F3 |
-|---|---|
-| ![Fruit Detail F2](images/screenshots/f2.png) | ![Fruit Detail F3](images/screenshots/f3.png) |
+## Add or correct a plant
 
-### Fertilizer Store And Admin
+Plants live in `data/plants.json`. Add an entry under `"plants"`:
 
-| Fertilizer Hub | Fertilizer Products |
-|---|---|
-| ![Fertilizer Hub](images/screenshots/fertilizer-hub.png) | ![Fertilizer Products](images/screenshots/fertilizer.png) |
+    "raishan": {"n":"Raishan","h":"रायशान","s":"Digitaria cruciata","c":"mi","o":"A tiny grain grown only in the Khasi hills.","i":["ML"],"m":[4,5],"v":[9,10],"y":"s","w":"Digitaria compacta"}
 
-| Cart | Checkout |
-|---|---|
-| ![Cart](images/screenshots/cart-fert.png) | ![Checkout](images/screenshots/checkout.png) |
+`n` name, `h` Hindi name, `s` scientific name, `c` kind and `i` state codes (both listed in `includes/library.php`, or `["ALL"]`), `m` planting months, `v` harvest months, `o` note, `w` Wikipedia page for the photo. `y` is how it starts: s seed, n nursery, c cutting, t tuber, g graft or sapling, k sucker, w wild.
 
-| Admin | Legacy Products Redirect |
-|---|---|
-| ![Admin](images/screenshots/admin.png) | ![Legacy Products Redirect](images/screenshots/products.png) |
+The 12 long guides are in `includes/content.php`. Colours and type are in `css/site.css`.
 
-### Selection Pages
+## Move from the old version
 
-| Select VCF | Select1 |
-|---|---|
-| ![Select VCF](images/screenshots/select-vcf.png) | ![Select1](images/screenshots/select1.png) |
+`database/schema.sql` also upgrades an existing database. Back up first. Old passwords were stored as plain text, so they no longer work: set new ones with the command above. `database/remove_old_private_data.sql` then deletes stored Aadhaar and bank details. It is optional and can't be undone.
 
-## Folder Structure
+## Sources and licences
 
-```text
-ONLINE_SYSTEM_FOR_FARM/
-|-- index.php
-|-- README.md
-|-- .env.example
-|-- .gitignore
-|-- css/
-|   |-- style.css
-|   |-- style_fert.css
-|   |-- style_login.css
-|   `-- user_login.css
-|-- js/
-|   `-- script.js
-|-- images/
-|-- includes/
-|   |-- auth.php
-|   |-- con_pg.php
-|   |-- Config.php
-|   |-- header.php
-|   `-- footer.php
-|-- pages/
-|   |-- homepage.php
-|   |-- user_login.php
-|   |-- user_reg.php
-|   |-- welcome.php
-|   |-- farmer_dashboard.php
-|   |-- agroinfo.php
-|   |-- Crop.php
-|   |-- vegetable.php
-|   |-- Fruit.php
-|   |-- fertilizer_hub.php
-|   |-- fertilizer.php
-|   |-- cart_fert.php
-|   |-- checkout.php
-|   `-- admin.php
-|-- database/
-|   |-- postgres.sql
-|   `-- migrations.sql
-|-- documents/
-|-- scripts/
-|   |-- start_server.bat
-|   `-- stop_server.bat
-`-- nbproject/
-```
-
-## How To Run Locally
-
-1. Install PHP with PostgreSQL extension enabled.
-2. Install PostgreSQL.
-3. Create or choose a PostgreSQL database.
-4. Copy `.env.example` to `.env` and update your database credentials.
-5. Restore the dump from `database/postgres.sql`.
-6. If you want the newer schema additions, also run `database/migrations.sql`.
-7. Start the local server using:
-
-```bat
-scripts\start_server.bat
-```
-
-Or run PHP directly from the project root:
-
-```bash
-php -S localhost:8080 -t .
-```
-
-8. Open the project in your browser:
-
-```text
-http://localhost:8080/
-```
-
-## Deploying to Vercel
-
-This project includes a `vercel.json` configuration file pre-configured with `@vercel/php` for deployment on Vercel.
-
-### Prerequisites for Vercel
-1. A **Cloud PostgreSQL Database** (e.g., [Neon.tech](https://neon.tech), [Supabase](https://supabase.com), or Vercel Postgres).
-2. The Vercel CLI (`npm i -g vercel`) or a GitHub repository connected to Vercel.
-
-### Step-by-Step Deployment Guide
-
-1. **Set Up Cloud Database:**
-   - Create a free PostgreSQL database on Neon, Supabase, or Vercel Postgres.
-   - Run `database/postgres.sql` and `database/migrations.sql` on your cloud database using your provider's SQL Query Editor or `psql`.
-
-2. **Configure Environment Variables in Vercel:**
-   In your Vercel Project Settings > Environment Variables, set:
-   - `DATABASE_URL` (or `POSTGRES_URL`): `postgres://user:password@host:5432/dbname?sslmode=require`
-   *(Or set `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, and `PGSSLMODE=require` individually).*
-
-3. **Deploy:**
-   Deploy using the Vercel CLI:
-   ```bash
-   vercel
-   ```
-   Or push to GitHub and connect your repository in the Vercel Dashboard.
-
-## Notes
-
-- `index.php` now redirects to `pages/homepage.php`.
-- Shared PHP files are stored in `includes/`.
-- Frontend assets are organized into `css/`, `js/`, and `images/`.
-- `includes/con_pg.php` supports both environment variables and local fallback credentials.
-- `database/postgres.sql` is a PostgreSQL dump archive, so `pg_restore` may be needed depending on how you import it.
-- Legacy pages such as `pages/products.php`, `pages/regis.php`, `pages/contact.php`, and `pages/index.php` now redirect to their active replacements.
-
-## Purpose Of The Project
-
-The main goal of this project is to provide a simple digital platform for farmers where they can access farm-related information and use a small fertilizer ordering workflow through one web application.
-
-
+- Growing conditions: FAO ECOCROP, taken from the copy at github.com/OpenCLIM/ecocrop. Check FAO's terms before commercial use.
+- Photos and introductions: Wikipedia and Wikimedia Commons, loaded by the visitor's browser and credited on each page. 13 photos: Unsplash licence.
+- Fonts: Gupter and Anek, SIL Open Font License.
