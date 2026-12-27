@@ -8,26 +8,140 @@
     button.textContent = open ? 'Close' : 'Menu';
   });
 
-  // Homepage: switch months without reloading the page.
-  const months = [...document.querySelectorAll('.months a')];
-  const show = (n) => {
-    document.querySelectorAll('.month').forEach((el) => { el.hidden = el.dataset.month !== n; });
-    months.forEach((a) => a.dataset.month === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  };
-  months.forEach((a) => a.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    show(a.dataset.month);
-    history.replaceState(null, '', a.getAttribute('href'));
-  }));
-  document.querySelector('.months')?.addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const at = months.indexOf(document.activeElement);
-    const next = months[(at + step + 12) % 12];
-    next.focus();
-    next.click();
+  // A line under the header once the page has moved.
+  const head = document.querySelector('.site-head');
+  const stick = () => head.classList.toggle('stuck', scrollY > 8);
+  stick();
+  addEventListener('scroll', stick, { passive: true });
+
+  // Search box: suggestions while typing. Without it, "Search" opens the library.
+  const box = document.querySelector('.search-box');
+  if (box?.showModal) {
+    const form = box.querySelector('form');
+    const field = form.querySelector('input');
+    const note = form.querySelector('.search-note');
+    const list = form.querySelector('.search-list');
+    const help = note.textContent;
+    let latest = 0;
+    let wait;
+    const open = (e) => { e.preventDefault(); box.showModal(); field.focus(); field.select(); };
+    document.querySelectorAll('.search-open').forEach((a) => a.addEventListener('click', open));
+    addEventListener('keydown', (e) => {
+      if (e.key === '/' && !box.open && !e.target.closest('input,textarea,select')) open(e);
+    });
+    form.querySelector('[data-close]').addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    const look = async () => {
+      const q = field.value.trim();
+      const turn = latest += 1;
+      if (!q) { list.replaceChildren(); note.textContent = help; return; }
+      try {
+        const reply = await fetch(`${form.dataset.suggest}?q=${encodeURIComponent(q)}`);
+        const { total, plants } = await reply.json();
+        if (turn !== latest) return;
+        list.replaceChildren(...plants.map((p) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = p.url;
+          [['strong', p.name], ['span', p.hindi], ['small', p.kind]].forEach(([tag, text]) => {
+            const el = document.createElement(tag);
+            el.textContent = text;
+            if (tag === 'span') el.className = 'hindi';
+            a.append(el);
+          });
+          li.append(a);
+          return li;
+        }));
+        note.textContent = total === 0 ? 'No plant by that name yet. Try another spelling.' : total > plants.length ? `${total} plants match. Press Enter to see them all.` : `${total} ${total === 1 ? 'plant matches' : 'plants match'}.`;
+      } catch { note.textContent = 'Press Enter to search.'; }
+    };
+    field.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(look, 140); });
+    form.addEventListener('submit', (e) => { if (!field.value.trim()) e.preventDefault(); });
+  }
+
+  // Homepage: turn the year without reloading the page.
+  const wheel = document.querySelector('.wheel');
+  const months = [...document.querySelectorAll('.home a[data-month]')];
+  if (wheel) {
+    const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const disc = wheel.querySelector('.turn');
+    const rings = [...wheel.querySelectorAll('.ring')];
+    const frame = wheel.querySelector('.wheel-photo');
+    const [title, hindi, line] = frame.querySelectorAll('p > *');
+    const leads = JSON.parse(wheel.dataset.leads);
+    const list = (text) => text.split(',').map(Number);
+    let month = Number(wheel.querySelector('.wheel-month[aria-current]').dataset.month);
+    let turned = -30 * (month - 1);
+    let shown = leads[month];
+
+    // [11, 12, 1] becomes "November to January".
+    const span = (all) => {
+      const starts = all.filter((m) => !all.includes((m + 10) % 12 + 1));
+      return starts.map((from) => {
+        let to = from;
+        while (all.includes(to % 12 + 1) && to % 12 + 1 !== from) to = to % 12 + 1;
+        return from === to ? names[from - 1] : `${names[from - 1]} to ${names[to - 1]}`;
+      }).join(', ');
+    };
+    const picture = (slug) => {
+      const ring = rings.find((a) => a.dataset.slug === slug);
+      const { name, sow, harvest, word } = ring.dataset;
+      const sowing = list(sow).includes(month);
+      title.textContent = name;
+      hindi.textContent = ring.dataset.hindi;
+      line.textContent = sowing ? `${word} ${span(list(sow))}` : `Harvest ${span(list(harvest))}`;
+      if (slug === shown) return;
+      shown = slug;
+      const img = new Image();
+      img.alt = '';
+      img.onload = () => {
+        if (shown !== slug) return;
+        frame.prepend(...frame.querySelectorAll('img'));
+        frame.querySelector('p').before(img);
+        setTimeout(() => { while (frame.querySelectorAll('img').length > 1) frame.querySelector('img').remove(); }, 650);
+      };
+      img.src = ring.dataset.photo;
+    };
+    const show = (next) => {
+      const step = ((next - month + 18) % 12) - 6;
+      turned -= step * 30;
+      month = next;
+      disc.style.transform = `rotate(${turned}deg)`;
+      document.querySelectorAll('[data-panel]').forEach((el) => { el.hidden = Number(el.dataset.panel) !== month; });
+      wheel.querySelectorAll('.wheel-month').forEach((a) => Number(a.dataset.month) === month ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      wheel.querySelectorAll('[data-months]').forEach((p) => p.classList.toggle('on', list(p.dataset.months).includes(month)));
+      picture(leads[month]);
+    };
+    months.forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const back = a.classList.contains('round') ? (a.nextElementSibling?.classList.contains('round') ? 0 : 1) : -1;
+      show(Number(a.dataset.month));
+      history.replaceState(null, '', `?month=${month}`);
+      if (back >= 0) document.querySelectorAll(`.hero [data-panel="${month}"] .round`)[back].focus({ preventScroll: true });
+    }));
+    const point = (ring) => {
+      wheel.classList.toggle('pointing', Boolean(ring));
+      rings.forEach((a) => a.classList.toggle('lit', a === ring));
+      picture(ring ? ring.dataset.slug : leads[month]);
+    };
+    rings.forEach((a) => {
+      a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') point(a); });
+      a.addEventListener('pointerleave', () => point(null));
+      a.addEventListener('focus', () => { if (a.matches(':focus-visible')) point(a); });
+      a.addEventListener('blur', () => point(null));
+    });
+  }
+
+  // Let the photo that was clicked grow into the plant's own page.
+  document.addEventListener('click', (e) => {
+    const pic = e.target.closest('a[href*="plant"]')?.querySelector('.pic');
+    if (!pic) return;
+    document.querySelectorAll('.pic').forEach((el) => { el.style.viewTransitionName = 'none'; });
+    pic.style.viewTransitionName = 'plant-photo';
+  });
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) document.querySelectorAll('.pic').forEach((el) => { el.style.viewTransitionName = ''; });
   });
 
   // Map of India: say which state is under the pointer, and light up its twin in the list of names.
@@ -37,6 +151,7 @@
     const names = [...document.querySelectorAll('.state-names a[data-state]')];
     const home = states.find((a) => a.hasAttribute('aria-current'));
     const tell = (a) => {
+      if (!a && map.dataset.rest) { note.replaceChildren(Object.assign(document.createElement('strong'), { textContent: map.dataset.rest })); return; }
       if (!a) { note.textContent = matchMedia('(hover:hover)').matches ? 'Point at a state, then click to open it.' : 'Tap a state to open it.'; return; }
       const line = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
       note.replaceChildren(line('strong', a.dataset.name), line('span', `${a.dataset.count} crops`));
