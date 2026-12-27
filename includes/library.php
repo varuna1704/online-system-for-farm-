@@ -21,13 +21,10 @@ const STATES = [
     'UP' => 'Uttar Pradesh', 'UK' => 'Uttarakhand', 'WB' => 'West Bengal',
 ];
 
-/** Column and row of each state on the tile map. */
-const STATE_TILES = [
-    'JK' => [3, 1], 'LA' => [4, 1], 'CH' => [2, 2], 'PB' => [3, 2], 'HP' => [4, 2], 'HR' => [3, 3], 'DL' => [4, 3], 'UK' => [5, 3],
-    'SK' => [7, 3], 'AR' => [10, 3], 'RJ' => [3, 4], 'UP' => [4, 4], 'BR' => [5, 4], 'ML' => [8, 4], 'AS' => [9, 4], 'NL' => [10, 4],
-    'GJ' => [2, 5], 'MP' => [3, 5], 'CG' => [4, 5], 'JH' => [5, 5], 'WB' => [6, 5], 'TR' => [8, 5], 'MZ' => [9, 5], 'MN' => [10, 5],
-    'DD' => [2, 6], 'MH' => [3, 6], 'TS' => [4, 6], 'OD' => [5, 6], 'GA' => [3, 7], 'KA' => [4, 7], 'AP' => [5, 7],
-    'LD' => [2, 8], 'KL' => [4, 8], 'TN' => [5, 8], 'PY' => [6, 8], 'AN' => [8, 8],
+/** States too small to point at easily: circles as [x, y, radius, shown]. They are drawn last, on top of their neighbours. */
+const SMALL_STATES = [
+    'AN' => [[652, 622, 26, false], [660, 740, 30, false]], 'GA' => [[152, 567, 12, false]], 'DL' => [[233, 220, 10, false]], 'SK' => [[530, 247, 15, false]],
+    'CH' => [[224, 165, 5, true]], 'DD' => [[67, 423, 5, true], [129, 442, 6, true]], 'LD' => [[132, 710, 26, false]], 'PY' => [[304, 659, 5, true], [303, 684, 5, true]],
 ];
 
 const CLIMATES = ['tropical' => 'Hot and wet', 'dry' => 'Dry and desert', 'subtropical' => 'Warm with mild winters', 'temperate' => 'Cool with cold winters', 'cold' => 'Very cold'];
@@ -242,12 +239,24 @@ function kind_url(string $kind): string
     return url('plants.php') . '?kind=' . $kind;
 }
 
+/** A map of India in which every state is a link. js/site.js fills the note beside it. */
 function state_map(string $current = ''): string
 {
-    $html = '<ul class="tiles">';
-    foreach (STATE_TILES as $code => [$col, $row]) {
-        $html .= '<li style="grid-area:' . $row . '/' . ($col - 1) . '"><a href="' . h(state_url($code)) . '" title="' . h(STATES[$code]) . '"'
-            . ($code === $current ? ' aria-current="page"' : '') . '><span aria-hidden="true">' . $code . '</span><span class="sr">' . h(STATES[$code]) . '</span></a></li>';
+    $shapes = require __DIR__ . '/india_map.php';
+    $crops = array_filter(all_plants(), fn($p) => isset($p['i']));
+    $local = array_filter($crops, 'is_local');
+    uasort($local, fn($a, $b) => count($a['i']) <=> count($b['i']));
+    $order = array_diff_key(STATES, SMALL_STATES) + array_intersect_key(STATES, SMALL_STATES);
+    $html = '<div class="india' . ($current !== '' ? ' small' : '') . '"><svg viewBox="-4 -4 774 802" role="group" aria-label="Map of India. Choose a state.">';
+    foreach ($order as $code => $name) {
+        $count = count(array_filter($crops, fn($p) => grows_in($p, $code)));
+        $few = array_slice(array_column(array_filter($local, fn($p) => grows_in($p, $code)), 'n'), 0, 3);
+        $html .= '<a href="' . h(state_url($code)) . '" data-state="' . $code . '" data-name="' . h($name) . '" data-count="' . $count . '" data-few="' . h(implode(', ', $few)) . '"'
+            . ' aria-label="' . h("$name, $count crops") . '"' . ($code === $current ? ' aria-current="page"' : '') . '><path d="' . $shapes[$code] . '"/>';
+        foreach (SMALL_STATES[$code] ?? [] as [$x, $y, $r, $shown]) {
+            $html .= '<circle cx="' . $x . '" cy="' . $y . '" r="' . $r . '"' . ($shown ? '' : ' class="reach"') . '/>';
+        }
+        $html .= '</a>';
     }
-    return $html . '</ul>';
+    return $html . '</svg><p class="india-note" aria-hidden="true"></p></div>';
 }
