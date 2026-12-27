@@ -12,6 +12,6 @@ if not exist "%PHP_EXE%" (
 
 echo Starting ONLINE_SYSTEM_FOR_FARM on http://localhost:8080
 echo Keep this terminal open. Press Ctrl+C to stop the server.
-"%PHP_EXE%" -S localhost:8080 -t "%ROOT%"
+"%PHP_EXE%" -S localhost:8080 -t "%ROOT%" "%ROOT%\api\index.php"
 
 endlocal
