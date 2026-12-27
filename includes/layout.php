@@ -58,6 +58,7 @@ function page_start(string $title, string $current = '', string $description = '
 
       </nav>
       <div class="menu-tools">
+        <a class="search-open" href="<?= h(url('plants.php')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Search</a>
 <?php if (shop_ready()): ?>
         <?= $user
             ? $link('farmer_dashboard.php', 'My account') . "\n        " . $link('cart_fert.php', 'Cart' . ($in_cart ? " ($in_cart)" : ''))
@@ -78,6 +79,13 @@ function page_start(string $title, string $current = '', string $description = '
 function page_end(): void
 {
     ?>
+<dialog class="search-box" aria-label="Search plants">
+  <form class="wrap" action="<?= h(url('plants.php')) ?>" data-suggest="<?= h(url('suggest.php')) ?>">
+    <div><input type="search" name="q" aria-label="Plant name" placeholder="Name a plant" autocomplete="off"><button class="link" type="button" data-close>Close</button></div>
+    <p class="search-note" role="status">In English, Hindi or Latin: bajra, bhindi, आम, Mangifera.</p>
+    <ul class="search-list"></ul>
+  </form>
+</dialog>
 <footer class="site-foot">
   <div class="wrap site-foot-row">
     <div>

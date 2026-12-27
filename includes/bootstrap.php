@@ -350,4 +350,5 @@ function flash(?string $message = null): ?string
 
 require __DIR__ . '/content.php';
 require __DIR__ . '/library.php';
+require __DIR__ . '/dials.php';
 require __DIR__ . '/layout.php';

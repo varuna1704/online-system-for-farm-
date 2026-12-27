@@ -240,18 +240,18 @@ function kind_url(string $kind): string
 }
 
 /** A map of India in which every state is a link. js/site.js fills the note beside it. */
-function state_map(string $current = ''): string
+function state_map(string $current = '', array $grown = []): string
 {
     $shapes = require __DIR__ . '/india_map.php';
     $crops = array_filter(all_plants(), fn($p) => isset($p['i']));
     $local = array_filter($crops, 'is_local');
     uasort($local, fn($a, $b) => count($a['i']) <=> count($b['i']));
     $order = array_diff_key(STATES, SMALL_STATES) + array_intersect_key(STATES, SMALL_STATES);
-    $html = '<div class="india' . ($current !== '' ? ' small' : '') . '"><svg viewBox="-4 -4 774 802" role="group" aria-label="Map of India. Choose a state.">';
+    $html = '<div class="india' . ($current !== '' ? ' small' : '') . ($grown ? ' where" data-rest="' . (count($grown) === 1 ? h(STATES[$grown[0]]) : count($grown) . ' states and territories') : '') . '"><svg viewBox="-4 -4 774 802" role="group" aria-label="Map of India. Choose a state.">';
     foreach ($order as $code => $name) {
         $count = count(array_filter($crops, fn($p) => grows_in($p, $code)));
         $few = array_slice(array_column(array_filter($local, fn($p) => grows_in($p, $code)), 'n'), 0, 3);
-        $html .= '<a href="' . h(state_url($code)) . '" data-state="' . $code . '" data-name="' . h($name) . '" data-count="' . $count . '" data-few="' . h(implode(', ', $few)) . '"'
+        $html .= '<a' . (in_array($code, $grown, true) ? ' class="grown"' : '') . ' href="' . h(state_url($code)) . '" data-state="' . $code . '" data-name="' . h($name) . '" data-count="' . $count . '" data-few="' . h(implode(', ', $few)) . '"'
             . ' aria-label="' . h("$name, $count crops") . '"' . ($code === $current ? ' aria-current="page"' : '') . '><path d="' . $shapes[$code] . '"/>';
         foreach (SMALL_STATES[$code] ?? [] as [$x, $y, $r, $shown]) {
             $html .= '<circle cx="' . $x . '" cy="' . $y . '" r="' . $r . '"' . ($shown ? '' : ' class="reach"') . '/>';
