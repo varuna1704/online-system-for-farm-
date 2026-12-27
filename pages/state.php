@@ -7,12 +7,14 @@ if (!isset(STATES[$code])) {
     page_start('India by state', 'state.php', 'Choose a state to see what its farms and villages grow, with local crops found in few other places.');
     $indian = array_filter($all, fn($p) => isset($p['i']));
     ?>
-<main class="wrap">
-  <header class="page-head"><h1>What does your state grow?</h1>
-    <p class="lead"><?= count($indian) ?> crops across 28 states and 8 union territories, from national staples to plants known in a handful of villages.</p></header>
-  <div class="map-row">
+<main class="night map-page">
+  <div class="wrap map-row">
+    <div>
+      <h1>What does your state grow?</h1>
+      <p class="lead"><?= count($indian) ?> crops across 28 states and 8 union territories, from national staples to plants known in a handful of villages.</p>
+      <ul class="state-names"><?php foreach (STATES as $c => $name): ?><li><a href="<?= h(state_url($c)) ?>" data-state="<?= $c ?>"><?= h($name) ?></a></li><?php endforeach; ?></ul>
+    </div>
     <?= state_map() ?>
-    <ul class="state-names"><?php foreach (STATES as $c => $name): ?><li><a href="<?= h(state_url($c)) ?>" data-state="<?= $c ?>"><?= h($name) ?></a></li><?php endforeach; ?></ul>
   </div>
 </main>
     <?php

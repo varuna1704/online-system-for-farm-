@@ -13,7 +13,8 @@ if (!isset($all[$slug])) {
 $p = $all[$slug];
 $guide = PLANTS[$slug] ?? null;
 $summary = $guide['summary'] ?? $p['o'] ?? '';
-$conditions = conditions($p);
+$conditions = array_diff_key(conditions($p), ['Temperature' => 1, 'Rain in a year' => 1, 'Soil pH' => 1]);
+$scales = scales($p);
 $regions = regions();
 $everywhere = ($p['i'][0] ?? '') === 'ALL';
 $has_year = !empty($p['m']) || !empty($p['v']);
@@ -34,7 +35,7 @@ $near = array_slice($near, 0, 6, true);
 
 page_start($p['n'], 'plants.php', $summary !== '' ? $p['n'] . ': ' . $summary : 'How and where ' . $p['n'] . ' grows: temperature, rain and soil.');
 ?>
-<main class="wrap plant">
+<main class="plant">
   <div class="plant-photo"><?= plant_pic($slug, $p, 720, 960, true) ?><p class="credit" data-credit hidden></p></div>
   <article>
     <header>
@@ -48,11 +49,10 @@ page_start($p['n'], 'plants.php', $summary !== '' ? $p['n'] . ': ' . $summary : 
 
 <?php if ($has_year): ?>
     <div class="plant-year">
-      <div class="scale" aria-hidden="true"><?php foreach (MONTHS as $n => $name) { echo '<b' . ($n === (int) date('n') ? ' class="now"' : '') . '>' . $name[0] . '</b>'; } ?></div>
-      <?= year_track($year) ?>
+      <?= year_dial($year['sow'], $year['harvest']) ?>
 
       <dl>
-<?php if ($year['sow']): ?>        <div><dt><i class="sow"></i><?= lib_sow_word($p) ?></dt><dd><?= count($year['sow']) === 12 ? 'Any month' : h(month_text($year['sow'])) ?>. <?= h($guide['sow_note'] ?? '') ?></dd></div><?php endif; ?>
+<?php if ($year['sow']): ?>        <div><dt><i class="sow"></i><?= lib_sow_word($p) ?></dt><dd><?= count($year['sow']) === 12 ? 'Any month' : h(month_text($year['sow'])) ?><?php if (!empty($guide['sow_note'])): ?><small><?= h($guide['sow_note']) ?></small><?php endif; ?></dd></div><?php endif; ?>
 
 <?php if ($year['harvest']): ?>        <div><dt><i class="harvest"></i><?= ($p['y'] ?? '') === 'w' ? 'Gather' : 'Harvest' ?></dt><dd><?= $all_year ? 'All year' : h(month_text($year['harvest'])) ?></dd></div><?php endif; ?>
 
@@ -72,9 +72,11 @@ page_start($p['n'], 'plants.php', $summary !== '' ? $p['n'] . ': ' . $summary : 
     </section>
 <?php endforeach; ?>
 <?php endif; ?>
-<?php if ($conditions): ?>
+<?php if ($conditions || $scales): ?>
     <section class="guide">
       <h2>What it needs to grow</h2>
+      <?= $scales ?>
+
       <dl class="facts tight"><?php foreach ($conditions as $label => $text): ?><div><dt><?= h($label) ?></dt><dd><?= h($text) ?></dd></div><?php endforeach; ?></dl>
       <p class="source">Worldwide figures from FAO’s ECOCROP database.<?= $guide ? ' They can differ from the local advice above.' : '' ?></p>
     </section>
@@ -89,6 +91,8 @@ page_start($p['n'], 'plants.php', $summary !== '' ? $p['n'] . ': ' . $summary : 
 <?php if (isset($p['i'])): ?>
     <section class="guide">
       <h2>Where it grows in India</h2>
+      <?= state_map('', $everywhere ? array_keys(STATES) : $p['i']) ?>
+
       <p class="places"><?php if ($everywhere): ?>Across India. <a href="<?= h(url('state.php')) ?>">Choose a state</a> to see what else grows there.<?php else: echo implode(' ', array_map(fn($c) => '<a href="' . h(state_url($c)) . '">' . h(STATES[$c]) . '</a>', $p['i'])); endif; ?></p>
     </section>
 <?php endif; ?>
