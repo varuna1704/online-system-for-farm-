@@ -54,7 +54,14 @@ function url(string $page): string
 
 function asset(string $path): string
 {
-    return base_url() . '/' . $path;
+    $link = base_url() . '/' . $path;
+    if (!preg_match('/\.(css|js)$/', $path)) {
+        return $link;
+    }
+    // A new address after each change, so browsers don't keep using an old copy.
+    $file = dirname(__DIR__) . '/' . $path;
+    $version = getenv('VERCEL_GIT_COMMIT_SHA') ?: (is_file($file) ? md5_file($file) : '');
+    return $version === '' ? $link : $link . '?v=' . substr($version, 0, 10);
 }
 
 function redirect(string $page): never
