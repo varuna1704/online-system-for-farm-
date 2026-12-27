@@ -12,7 +12,7 @@ if (!isset(STATES[$code])) {
     <p class="lead"><?= count($indian) ?> crops across 28 states and 8 union territories, from national staples to plants known in a handful of villages.</p></header>
   <div class="map-row">
     <?= state_map() ?>
-    <ul class="state-names"><?php foreach (STATES as $c => $name): ?><li><a href="<?= h(state_url($c)) ?>"><?= h($name) ?></a></li><?php endforeach; ?></ul>
+    <ul class="state-names"><?php foreach (STATES as $c => $name): ?><li><a href="<?= h(state_url($c)) ?>" data-state="<?= $c ?>"><?= h($name) ?></a></li><?php endforeach; ?></ul>
   </div>
 </main>
     <?php
