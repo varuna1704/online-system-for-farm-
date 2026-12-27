@@ -125,10 +125,24 @@ h1.sci,strong.sci{font-style:normal}
 .home-map{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,6vw,6rem);align-items:center;margin-top:7rem}
 .home-map h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.4rem);line-height:1.05;margin-bottom:1.1rem}
 .local-names{margin-top:1.5rem;max-width:32em;line-height:1.9}
-.tiles{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
-.tiles a{display:grid;place-items:center;aspect-ratio:1;background:var(--mist);text-decoration:none;font-weight:500}
-.tiles a:hover{background:var(--leaf);color:var(--paper)}
-.tiles a[aria-current]{background:var(--wheat);color:var(--ink)}
+/* map of India: the state under the pointer turns green, the open one is gold */
+.india{position:relative}
+.india svg{display:block;width:100%;height:auto;overflow:visible}
+.india a{fill:#b7cbb2;stroke:var(--paper);stroke-width:1.4;stroke-linejoin:round;cursor:pointer;outline:0;transition:fill .12s}
+.india circle{stroke-width:1.2}
+.india a[data-state=AN] path,.india a[data-state=LD] path{stroke:#b7cbb2;stroke-width:3}
+.india a[data-state=AN]:is(:hover,.lit) path,.india a[data-state=LD]:is(:hover,.lit) path{stroke:var(--leaf)}
+.india a[data-state=AN][aria-current]:not(:hover) path,.india a[data-state=LD][aria-current]:not(:hover) path{stroke:var(--wheat)}
+.india .reach{fill:transparent;stroke:none}
+.india a[aria-current]{fill:var(--wheat)}
+.india a:hover,.india a.lit,.india a:focus-visible{fill:var(--leaf)}
+.india a:focus-visible{stroke:var(--ink);stroke-width:2.5}
+.india-note{position:absolute;left:47%;right:0;top:0;line-height:1.35;color:var(--soft);pointer-events:none}
+.india-note strong{display:block;font:400 clamp(1.5rem,1rem + 1.4vw,2.1rem)/1.05 var(--display);color:var(--ink);margin-bottom:.35rem}
+.india-note span{display:block}
+.india.small .india-note strong{font-size:1.25rem}
+.india.small .india-note span+span{display:none}
+.state-names a.lit{color:var(--leaf);border-color:var(--leaf)}
 .home-block{margin-top:7rem}
 .kinds{columns:3;column-gap:3rem;margin-top:1.5rem}
 .kinds li{break-inside:avoid;border-top:1px solid var(--line)}
@@ -161,9 +175,7 @@ h1.sci,strong.sci{font-style:normal}
 .state-names{columns:2;column-gap:2rem}
 .state-names li{break-inside:avoid}
 .state-names a{display:block;padding:.4rem 0 .3rem;text-decoration:none;border-bottom:1px solid var(--line)}
-.state-head{display:grid;grid-template-columns:1fr 300px;gap:2rem;align-items:center}
-.state-head .tiles{gap:2px}
-.state-head .tiles a{font-size:.8rem}
+.state-head{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:center}
 .under{color:var(--soft);margin:.4rem 0 1.75rem}
 .by-kind{margin-top:5rem}
 .by-kind h2{margin-bottom:1.25rem}
@@ -322,7 +334,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--leaf);outline-of
   .kinds{columns:2}
   .cards.six{grid-template-columns:repeat(3,1fr)}
   .state-head{grid-template-columns:1fr}
-  .state-head .tiles{display:none}
+  .state-head .india{max-width:300px}
   .kind-row{grid-template-columns:1fr}
   .account-photo{display:none}
   .account{padding-top:0}
@@ -345,7 +357,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--leaf);outline-of
   .cards strong{font-size:1.2rem}
   .kinds,.state-names{columns:1}
   .region-list{grid-template-columns:1fr}
-  .tiles a{font-size:.9rem}
+  .india-note span+span{display:none}
   .finder{gap:.75rem;padding:1rem}
   .finder label{flex:1 1 calc(50% - .4rem)}
   .finder label.grow{flex:1 1 100%}
