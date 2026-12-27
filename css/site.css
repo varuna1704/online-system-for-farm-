@@ -4,7 +4,7 @@
 @font-face{font-family:"Anek Hindi";src:url(../fonts/anek-devanagari.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0900-097F,U+200C-200D}
 
 :root{
-  --paper:#fbfcf8; --mist:#eef2ea; --ink:#17301f; --soft:#526557; --line:#d5ddd0;
+  --paper:#fcfdfa; --mist:#eff3eb; --ink:#10261a; --soft:#4d6153; --line:#d6ded1; --night:#0f2a1c;
   --leaf:#2f6b3c; --wheat:#d3a136; --alert:#9b3322;
   --display:Gupter,"Times New Roman",serif;
   --text:Anek,"Anek Hindi","Segoe UI",system-ui,sans-serif;
@@ -25,7 +25,7 @@ a:hover{color:var(--leaf);text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
 #content:focus{outline:0}
 [hidden]{display:none!important}
-.wrap{width:min(1240px,100% - 3rem);margin-inline:auto}
+.wrap{width:min(1440px,100% - clamp(2.25rem,8vw,8rem));margin-inline:auto}
 .narrow{width:min(760px,100% - 3rem)}
 .sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:absolute;z-index:9;left:1rem;top:1rem;padding:.6rem 1rem;background:var(--ink);color:var(--paper)}
@@ -57,52 +57,6 @@ a:hover{color:var(--leaf);text-decoration-thickness:2px}
 .site-foot nav{display:grid;gap:.35rem;align-content:start}
 .note{max-width:34em}
 
-/* homepage: this month */
-.almanac{padding-top:2.25rem}
-.months{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--line)}
-.months a{position:relative;text-align:center;text-decoration:none;color:var(--soft);padding:.6rem 0 .5rem;margin-bottom:-1px;border-bottom:3px solid transparent}
-.months a:hover{color:var(--ink)}
-.months a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--leaf)}
-.months a.now::before{content:"";position:absolute;top:0;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--wheat)}
-.short{display:none}
-.month h1{padding:2.4rem 0 2rem;max-width:15em}
-.plates{display:flex;gap:6px;height:clamp(330px,50vh,540px)}
-.plates li{flex:1 1 0;min-width:0;transition:flex-grow .35s ease}
-.plates a{position:relative;display:block;height:100%;text-decoration:none;background:var(--mist);overflow:hidden}
-.plates .pic{height:calc(100% - 4.6rem)}
-.plates .plate-name,.plates .hindi{display:block;background:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.plates .plate-name{font:400 1.45rem/1.2 var(--display);padding-top:.8rem;color:var(--ink)}
-.plates .hindi{height:4rem;line-height:1.7}
-@media (hover:hover){.plates[data-count="5"] li:hover,.plates[data-count="6"] li:hover,.plates[data-count="7"] li:hover,.plates[data-count="8"] li:hover{flex-grow:1.8}}
-.plates a:hover .plate-name{color:var(--leaf)}
-.quiet-month{max-width:32em;font-size:1.25rem;line-height:1.55;color:var(--soft);padding-bottom:1.5rem}
-.harvest-line{border-left:3px solid var(--wheat);padding:.1rem 0 0 1rem;margin-top:1.2rem;font-size:1.125rem}
-
-/* homepage: whole year */
-.year{margin-top:7rem}
-.year-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
-.key{display:flex;gap:1.5rem;color:var(--soft)}
-i.sow,i.harvest{display:inline-block;width:1.5rem;height:8px;background:var(--leaf);margin-right:.5rem;vertical-align:.05em}
-i.harvest{background:var(--wheat)}
-.year-grid{position:relative}
-.year-row{display:grid;grid-template-columns:10rem 1fr;align-items:center;border-top:1px solid var(--line);text-decoration:none;min-height:50px}
-.year-row:last-child{border-bottom:1px solid var(--line)}
-a.year-row:hover{background:var(--mist)}
-.year-name{font:400 1.3rem/1 var(--display)}
-.scale,.track{display:grid;grid-template-columns:repeat(12,1fr)}
-.scale b{font-weight:400;color:var(--soft);text-align:left;padding-left:.35rem}
-.scale b.now{color:var(--ink);font-weight:600}
-.year-scale{border-top:0;min-height:38px}
-.track{grid-template-rows:8px 8px;row-gap:3px;align-self:stretch;align-content:center;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px calc(100%/12))}
-.track i{width:auto;margin:0}
-.track .sow{grid-row:1}.track .harvest{grid-row:2}
-
-.field-band{position:relative;margin-top:7rem;display:grid;background:var(--mist)}
-.field-band>*{grid-area:1/1}
-.field-band img{width:100%;height:min(76vh,640px);object-fit:cover;object-position:50% 43%}
-.field-text{align-self:start;padding-top:clamp(2rem,6vw,4.5rem)}
-.field-text h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.4rem);line-height:1.05;max-width:11em}
-.field-text p{max-width:29em;margin-top:1rem}
 
 /* photo, or a plate with the plant's name */
 .pic{position:relative;display:block;overflow:hidden;background:var(--mist)}
@@ -117,11 +71,6 @@ a.year-row:hover{background:var(--mist)}
 h1.sci,strong.sci{font-style:normal}
 
 /* homepage: search, map, kinds */
-.big-search{display:flex;align-items:baseline;gap:1.5rem;padding:1.75rem 0 1.25rem}
-.big-search label{font:400 1.6rem/1.2 var(--display);white-space:nowrap}
-.big-search div{display:flex;flex:1;gap:.6rem}
-.big-search input{flex:1;min-width:0}
-.month-more{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.4rem;color:var(--soft)}
 .home-map{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,6vw,6rem);align-items:center;margin-top:7rem}
 .home-map h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.4rem);line-height:1.05;margin-bottom:1.1rem}
 .local-names{margin-top:1.5rem;max-width:32em;line-height:1.9}
@@ -143,11 +92,6 @@ h1.sci,strong.sci{font-style:normal}
 .india.small .india-note strong{font-size:1.25rem}
 .india.small .india-note span+span{display:none}
 .state-names a.lit{color:var(--leaf);border-color:var(--leaf)}
-.home-block{margin-top:7rem}
-.kinds{columns:3;column-gap:3rem;margin-top:1.5rem}
-.kinds li{break-inside:avoid;border-top:1px solid var(--line)}
-.kinds a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 0 .65rem;text-decoration:none;font:400 1.4rem/1.2 var(--display)}
-.kinds span{font:400 1rem/1 var(--text);color:var(--soft);font-variant-numeric:tabular-nums}
 .spaced{margin-top:5rem}
 
 /* library */
@@ -184,11 +128,6 @@ h1.sci,strong.sci{font-style:normal}
 .kind-row h3 a{text-decoration:none}
 .kind-row ul{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}
 .kind-row li a{text-decoration-color:var(--line)}
-.region-list{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem}
-.region-list a{display:block;height:100%;text-decoration:none;border-top:1px solid var(--line);padding:1.3rem 0 1.2rem}
-.region-list a:hover h2{color:var(--leaf)}
-.region-list p{color:var(--soft);margin-top:.3rem}
-
 /* lists of plants */
 .page-head{padding:clamp(2.5rem,6vw,5rem) 0 clamp(2rem,4vw,3.25rem)}
 .page-head .lead{margin-top:1.1rem}
@@ -207,11 +146,6 @@ h1.sci,strong.sci{font-style:normal}
 .plant-photo{position:sticky;top:2rem}
 .plant h1{font-size:clamp(3rem,1.8rem + 5vw,6rem);line-height:.92}
 .plant header .hindi{font-size:1.6rem;margin:.5rem 0 1rem}
-.plant-year{margin:2.75rem 0 0}
-.plant-year .track{height:44px;border-block:1px solid var(--line)}
-.plant-year dl{margin-top:1.1rem;display:grid;gap:.6rem}
-.plant-year dl div{display:grid;grid-template-columns:8.5rem 1fr}
-.plant-year dt{color:var(--soft)}
 .facts{margin-top:2.75rem}
 .facts div{display:grid;grid-template-columns:8.5rem 1fr;gap:0 1rem;border-top:1px solid var(--line);padding:.65rem 0 .5rem}
 .facts div:last-child{border-bottom:1px solid var(--line)}
@@ -330,8 +264,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--leaf);outline-of
   .plant,.account,.checkout,.manage-grid{grid-template-columns:1fr}
   .plant-photo,.account-photo{position:static}
   .plant-photo .pic{height:52vh}
-  .home-map,.map-row{grid-template-columns:1fr}
-  .kinds{columns:2}
   .cards.six{grid-template-columns:repeat(3,1fr)}
   .state-head{grid-template-columns:1fr}
   .state-head .india{max-width:300px}
@@ -343,36 +275,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--leaf);outline-of
   .site-foot-row{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .wrap,.narrow{width:calc(100% - 2.25rem)}
+  .narrow{width:calc(100% - 2.25rem)}
   .long{display:none}.short{display:inline}
-  .almanac{padding-top:.75rem}
-  .month h1{padding:1.6rem 0 1.4rem}
-  .plates{height:400px;overflow-x:auto;scroll-snap-type:x proximity;margin-right:-1.125rem;padding-right:1.125rem}
-  .plates li{flex:0 0 62%;scroll-snap-align:start}
-  .plates[data-count="1"] li{flex-basis:100%}
-  .year,.field-band,.home-map,.home-block{margin-top:4.5rem}
-  .big-search{display:block;padding:1.25rem 0 1rem}
-  .big-search label{display:block;margin-bottom:.6rem;white-space:normal}
-  .cards,.cards.six{grid-template-columns:1fr 1fr;gap:1.75rem 1rem}
+  .cards,.cards.six{grid-template-columns:1fr 1fr;gap:2rem .9rem}
   .cards strong{font-size:1.2rem}
-  .kinds,.state-names{columns:1}
-  .region-list{grid-template-columns:1fr}
   .india-note span+span{display:none}
   .finder{gap:.75rem;padding:1rem}
   .finder label{flex:1 1 calc(50% - .4rem)}
   .finder label.grow{flex:1 1 100%}
   .finder .button{flex:1 1 100%}
-  .year-row{grid-template-columns:6.4rem 1fr;min-height:46px}
-  .year-name{font-size:1.15rem}
-  .scale b{padding-left:0;text-align:center}
-  .field-band>*{grid-area:auto}
-  .field-band .field-text{order:-1;padding-block:2.5rem}
-  .field-band img{height:320px;object-position:50% 60%}
-  .plant-list{grid-template-columns:1fr;gap:2.75rem}
+        .plant-list{grid-template-columns:1fr;gap:2.75rem}
   .plant-list img{aspect-ratio:1}
-  .plant{padding-top:1.1rem}
-  .plant-year dl div,.facts div{grid-template-columns:6.8rem 1fr}
-  .products li{grid-template-columns:120px 1fr;gap:1.1rem;align-items:start}
+    .products li{grid-template-columns:120px 1fr;gap:1.1rem;align-items:start}
   .contact-grid,.form-grid{grid-template-columns:1fr}
   .cart li{grid-template-columns:72px 1fr}
   .cart li>.price{grid-column:2}
@@ -381,6 +295,255 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--leaf);outline-of
   .admin-product{grid-template-columns:56px 1fr;gap:.4rem 1rem}
   .admin-product>a,.admin-product>form{grid-column:2}
   .credits{columns:1}
-  .site-foot{margin-top:4.5rem}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- shared pieces ---------- */
+::selection{background:var(--wheat);color:var(--ink)}
+svg path,svg circle,svg line{vector-effect:none}
+.button{border-radius:99px;padding:.95rem 1.7rem .85rem}
+.button.small{padding:.55rem 1.1rem .47rem}
+.button.pale{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.button.pale:hover{background:var(--wheat);border-color:var(--wheat)}
+.site-head{position:sticky;top:0;z-index:5;background:var(--paper);border-color:transparent;transition:border-color .2s}
+.site-head.stuck{border-color:var(--line)}
+.site-head-row{min-height:84px;gap:clamp(1.5rem,4vw,4rem)}
+.site-head .brand{font-size:1.7rem}
+.search-open{display:inline-flex;align-items:center;gap:.5rem}
+.search-open svg,.hero-search svg,.round svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.page-head{padding:clamp(3rem,8vw,7.5rem) 0 clamp(2.25rem,5vw,4.5rem)}
+.page-head h1{font-size:clamp(3rem,1.6rem + 5.6vw,7.5rem);line-height:.95;max-width:11em}
+.page-head .lead,.hero .lead{font-size:clamp(1.2rem,1rem + .7vw,1.6rem);line-height:1.4}
+.pic img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+a:hover>.pic img,a:hover .region-pics img{transform:scale(1.045)}
+.key{display:flex;gap:1.75rem;color:var(--soft)}
+i.sow,i.harvest{display:inline-block;width:1.75rem;height:5px;border-radius:3px;background:var(--leaf);margin-right:.55rem;vertical-align:.2em}
+i.harvest{background:var(--wheat)}
+
+/* ---------- search box ---------- */
+input[type=search]::-webkit-search-cancel-button{display:none}
+.search-box{width:100%;max-width:none;margin:0;border:0;padding:clamp(1.5rem,5vw,4rem) 0 clamp(2rem,5vw,4rem);background:var(--paper);color:var(--ink);max-height:100dvh;overflow:auto}
+.search-box::backdrop{background:rgb(15 42 28 / .55)}
+.search-box[open]{animation:drop .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes drop{from{transform:translateY(-2rem);opacity:0}}
+.search-box form>div{display:flex;align-items:baseline;gap:1.5rem;border-bottom:2px solid var(--ink)}
+.search-box input{flex:1;min-width:0;border:0;background:none;padding:.2rem 0;font:400 clamp(2rem,1.2rem + 3.6vw,4.5rem)/1.2 var(--display)}
+.search-box input:focus{outline:0}
+.search-box input::placeholder,.hero-search input::placeholder{color:#8b9b8f}
+.search-note{margin-top:1rem;color:var(--soft)}
+.search-list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,5vw,5rem);margin-top:1.25rem}
+.search-list a{display:flex;align-items:baseline;gap:.75rem;padding:.85rem 0 .7rem;border-bottom:1px solid var(--line);text-decoration:none}
+.search-list strong{font:400 1.6rem/1.15 var(--display)}
+.search-list small{margin-left:auto;font-size:1rem;color:var(--soft);text-align:right}
+.search-list a:hover,.search-list a:focus-visible{color:var(--leaf);border-color:var(--leaf)}
+
+/* ---------- homepage: the year as a wheel ---------- */
+.home{overflow:clip}
+.hero{position:relative;min-height:min(calc(100svh - 84px),920px);display:grid;align-items:center}
+.hero-text{position:relative;z-index:1;pointer-events:none}
+.hero-text>*{max-width:min(39rem,44vw);pointer-events:auto}
+.hero h1{font-size:clamp(4.2rem,9.4vw,10.5rem);line-height:.86;margin-left:-.04em;letter-spacing:-.025em}
+.hero [data-panel]{animation:rise .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(.9rem)}}
+.hero .lead{margin-top:1.5rem;max-width:19em}
+.hero-turn{display:flex;align-items:center;gap:.6rem;margin-top:2rem}
+.hero-turn .button{margin-left:.6rem}
+.round{display:grid;place-items:center;width:3.3rem;height:3.3rem;border:1px solid var(--ink);border-radius:50%}
+.round:hover{background:var(--ink);color:var(--paper)}
+.hero-search{margin-top:clamp(2rem,6vh,4.5rem)}
+.hero-search label{color:var(--soft)}
+.hero-search div{display:flex;border-bottom:1px solid var(--ink)}
+.hero-search div:focus-within{border-color:var(--leaf);box-shadow:0 1px 0 var(--leaf)}
+.hero-search input{flex:1;min-width:0;border:0;background:none;padding:.6rem 0 .45rem;font:400 1.6rem/1.3 var(--display)}
+.hero-search input:focus{outline:0}
+.hero-search button{border:0;background:none;color:inherit;padding:0 .3rem;font-size:1.25rem;cursor:pointer}
+.hero-search button:hover{color:var(--leaf)}
+.hero .key{margin-top:1.75rem}
+.wheel{position:absolute;top:50%;right:max(-15vw,-15rem);width:clamp(620px,66vw,1120px);aspect-ratio:1;transform:translateY(-50%)}
+.wheel svg{display:block;width:100%;height:100%;overflow:visible}
+.wheel .turn{transition:transform 1.1s cubic-bezier(.3,.75,.15,1)}
+.wheel .window{fill:var(--mist)}
+.wheel .spoke{stroke:var(--line);stroke-width:1}
+.wheel path.sow,.wheel path.harvest{fill:none;stroke:var(--leaf);stroke-width:4.6;stroke-linecap:round;opacity:.3;transition:opacity .35s,stroke-width .2s}
+.wheel path.harvest{stroke:var(--wheat);opacity:.45}
+.wheel path.on{opacity:1}
+.ring{cursor:pointer;outline:0}
+.ring .reach{fill:none;stroke:transparent;stroke-width:17;pointer-events:stroke}
+.wheel.pointing .ring path{opacity:.13}
+.wheel.pointing .ring.lit path{opacity:1;stroke-width:6.5}
+.ring:focus-visible .reach{stroke:var(--line)}
+.wheel-month{outline:0;cursor:pointer}
+.wheel-month rect{fill:transparent}
+.wheel-month text{font:400 27px var(--display);fill:var(--soft);transition:fill .2s}
+.wheel-month:hover text,.wheel-month:focus-visible text{fill:var(--leaf);text-decoration:underline}
+.wheel-month[aria-current] text{fill:var(--ink);font-weight:500}
+.wheel-photo{position:absolute;inset:28.6%;border-radius:50%;overflow:hidden;background:var(--mist);pointer-events:none}
+.wheel-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wheel-photo img+img{animation:arrive .6s ease}
+.wheel-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgb(8 26 17 / .82) 86%)}
+.wheel-photo p{position:absolute;z-index:1;inset:auto 16% 13%;text-align:center;color:#fff;line-height:1.3}
+.wheel-photo strong{font:400 clamp(1.5rem,2.3vw,2.5rem)/1 var(--display);margin-right:.35em}
+.wheel-photo .hindi{color:#fff;font-size:1.15rem}
+.wheel-photo span:last-child{display:block;margin-top:.25rem}
+
+.now{padding-top:clamp(3rem,8vw,7rem)}
+.now h2,.home-kinds h2,.field-text h2,.home-map h2,.map-page h1{font-size:clamp(2.4rem,1.5rem + 3.6vw,5.2rem);line-height:.98;letter-spacing:-.015em}
+.now h2{margin-bottom:clamp(1.5rem,3vw,2.75rem)}
+.plates{display:flex;gap:4px;height:clamp(440px,76vh,780px)}
+.plates li{flex:1 1 0;min-width:0;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
+.plates a{display:flex;flex-direction:column;height:100%;text-decoration:none}
+.plates .pic{flex:1;min-height:0}
+.plates .plate-name,.plates .hindi{padding-inline:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plates .plate-name{font:400 clamp(1.4rem,1.9vw,2rem)/1.15 var(--display);padding-top:1rem}
+.plates a:hover .plate-name{color:var(--leaf)}
+@media (hover:hover){.plates li:hover{flex-grow:1.9}}
+
+/* ---------- the map, on deep green ---------- */
+.night{background:var(--night);color:#f3f6ee;margin-top:clamp(4rem,10vw,9rem);padding:clamp(4rem,9vw,9rem) 0}
+.night .lead,.night .india-note{color:#b9cabb}
+.night a:hover{color:var(--wheat)}
+.night :focus-visible{outline-color:var(--wheat)}
+.home-map{grid-template-columns:1fr 1.25fr;margin-top:0}
+.home-map h2{max-width:7em;margin-bottom:1.5rem}
+.local-names{margin-top:2.25rem;font:400 1.45rem/1.6 var(--display)}
+.local-names a{text-decoration-color:#4f7259}
+.night .india a{fill:#3b6b51;stroke:var(--night)}
+.night .india a[data-state=AN] path,.night .india a[data-state=LD] path{stroke:#3b6b51}
+.night .india a:hover,.night .india a.lit,.night .india a:focus-visible{fill:var(--wheat)}
+.night .india a[data-state=AN]:is(:hover,.lit) path,.night .india a[data-state=LD]:is(:hover,.lit) path{stroke:var(--wheat)}
+.night .india a:focus-visible{stroke:#fff}
+.night .india-note strong{color:#fff}
+.india-note strong{font-size:clamp(1.5rem,1rem + 2vw,2.9rem)}
+.map-page .map-row{align-items:center}
+.map-page h1{font-size:clamp(3rem,1.6rem + 5vw,6.6rem);max-width:7em}
+.map-page .lead{margin:1.4rem 0 2.25rem}
+.night .state-names a{border-color:#28493a}
+.night .state-names a.lit{color:var(--wheat);border-color:var(--wheat)}
+.night.map-page{margin-top:0;padding:clamp(3rem,6vw,6rem) 0}
+.map-page~.site-foot{margin-top:0}
+.state-head{grid-template-columns:1fr minmax(0,460px)}
+.where{max-width:560px;margin:1.25rem 0 1.5rem}
+.where a{fill:#dbe4d6}
+.india.where a[data-state=AN] path,.india.where a[data-state=LD] path{stroke:#dbe4d6}
+.india.where a.grown{fill:var(--leaf)}
+.india.where a.grown[data-state=AN] path,.india.where a.grown[data-state=LD] path{stroke:var(--leaf)}
+.india.where a:hover{fill:var(--wheat)}
+
+/* ---------- running lists ---------- */
+.home-kinds{margin-top:clamp(5rem,11vw,10rem)}
+.flow{display:flex;flex-wrap:wrap;gap:.1em clamp(1.25rem,2.6vw,2.75rem);margin-top:clamp(1.5rem,3vw,2.75rem);font:400 clamp(1.7rem,1.1rem + 2vw,3.1rem)/1.4 var(--display)}
+.flow li{display:flex;align-items:flex-start;gap:.35rem}
+.flow a{text-decoration-color:transparent;transition:text-decoration-color .2s}
+.flow a:hover{text-decoration-color:var(--wheat)}
+.flow span{font:400 1rem/1 var(--text);color:var(--soft);padding-top:.7em;font-variant-numeric:tabular-nums}
+.field-band{position:relative;display:grid;margin-top:clamp(5rem,11vw,10rem);color:#fff}
+.field-band>*{grid-area:1/1}
+.field-band img{width:100%;height:min(96vh,900px);object-fit:cover;object-position:50% 46%}
+.field-band::after{content:"";grid-area:1/1;background:linear-gradient(rgb(10 40 45 / .62),transparent 62%)}
+.field-text{z-index:1;align-self:start;padding-top:clamp(3rem,8vw,7rem)}
+.field-text p{max-width:27em;margin-top:1.4rem;font-size:1.25rem;line-height:1.5}
+.home+.search-box+.site-foot{margin-top:0;border:0}
+.region-list a{display:grid;grid-template-columns:1fr minmax(0,1fr);gap:2rem clamp(2rem,5vw,5rem);align-items:center;text-decoration:none;border-top:1px solid var(--line);padding:1.75rem 0}
+.region-list h2{font-size:clamp(1.9rem,1.2rem + 2.2vw,3.4rem);line-height:1}
+.region-list p{color:var(--soft);margin-top:.7rem}
+.region-list a:hover h2{color:var(--leaf)}
+.region-pics{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.region-pics .pic{aspect-ratio:4/5}
+
+/* ---------- library ---------- */
+.finder{padding:0 0 1.5rem;background:none;border-bottom:1px solid var(--line);gap:1.25rem 1.75rem}
+.finder input,.finder select{border:0;border-bottom:1px solid var(--ink);border-radius:0;background-color:transparent;padding-inline:0;font-size:1.15rem}
+.finder .button{height:auto}
+.cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:3.25rem 1.25rem}
+.cards .pic{aspect-ratio:4/5;margin-bottom:1rem}
+.cards strong{font-size:1.6rem}
+.cards.six .pic{aspect-ratio:3/4}
+.cards.six strong{font-size:1.4rem}
+
+/* ---------- one plant ---------- */
+.plant{grid-template-columns:minmax(0,48fr) minmax(0,52fr);gap:0;padding:0}
+.plant-photo{top:84px}
+.plant-photo .pic{height:calc(100svh - 84px);min-height:480px;view-transition-name:plant-photo}
+.credit{position:absolute;left:0;bottom:0;padding:.4rem .9rem .3rem;background:var(--paper)}
+.plant article{padding:clamp(2rem,6vw,6rem) clamp(1.25rem,7vw,8rem) 0;max-width:62rem}
+.plant h1{font-size:clamp(3.4rem,2rem + 5.4vw,8rem);line-height:.88;letter-spacing:-.025em;overflow-wrap:anywhere}
+.plant header .hindi{font-size:2rem;margin:1.1rem 0 .4rem;color:var(--ink)}
+.plant header .hindi+.sci{margin-top:0}
+.plant header .lead{font-size:1.45rem;color:var(--ink)}
+.plant-year{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:clamp(2.5rem,5vw,4.5rem)}
+.dial{display:block;width:100%;overflow:visible}
+.dial .base{fill:none;stroke:var(--mist);stroke-width:17}
+.dial path{fill:none;stroke:var(--leaf);stroke-width:17}
+.dial path.harvest{stroke:var(--wheat)}
+.dial text{font:400 15px var(--text);fill:var(--soft)}
+.dial .now{fill:var(--ink);font-weight:700}
+.plant-year dl{display:grid;gap:1.4rem}
+.plant-year dt{color:var(--soft)}
+.plant-year dd{font:400 1.7rem/1.2 var(--display)}
+.plant-year dd small{display:block;margin-top:.5rem;font:400 1.0625rem/1.5 var(--text);color:var(--soft)}
+.guide{margin-top:clamp(3rem,6vw,5rem)}
+.guide h2{font-size:clamp(1.9rem,1.4rem + 1.4vw,2.8rem);margin-bottom:1rem}
+.facts{margin-top:3rem}
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2rem 1.5rem;margin:1.5rem 0 2.5rem}
+.gauge dt{color:var(--soft)}
+.gauge strong{display:block;font:400 2rem/1.1 var(--display);white-space:nowrap}
+.gauge small{font-size:.55em}
+.gauge .bar{position:relative;display:block;height:7px;border-radius:4px;background:var(--mist);margin:.7rem 0 .55rem;overflow:hidden}
+.gauge .bar i{position:absolute;top:0;bottom:0;border-radius:4px;background:#b4cbb0}
+.gauge .bar .best{background:var(--leaf)}
+.gauge dd>span:last-child{color:var(--soft)}
+.neighbours{margin-top:clamp(5rem,10vw,9rem)}
+
+/* ---------- footer ---------- */
+.site-foot{background:var(--mist);border:0;padding:clamp(3rem,6vw,5.5rem) 0;margin-top:clamp(5rem,10vw,9rem)}
+.site-foot .brand{font-size:2.4rem;margin-bottom:1rem}
+.site-foot nav a{text-decoration-color:transparent}
+.site-foot nav a:hover{text-decoration-color:var(--wheat)}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:1180px){.cards.six{grid-template-columns:repeat(3,1fr)}.plant-year{grid-template-columns:220px 1fr}}
+@media (max-width:960px){
+  .site-head-row{padding-block:.8rem;min-height:68px}
+  .site-head{max-height:100dvh;overflow:auto}
+  .menu a.search-open{display:flex}
+  .menu-button{border-radius:99px}
+  .home-map,.map-row{grid-template-columns:1fr}
+  .hero{display:block;min-height:0;padding-top:clamp(1.5rem,5vw,3rem)}
+  .hero-text>*{max-width:34rem}
+  .hero .key{position:relative;margin-top:1.75rem}
+  .wheel{position:relative;top:auto;right:auto;transform:none;width:148vw;margin:1.5rem 0 -26vw 3vw}
+  .hero-search{margin-top:2rem}
+  .now{position:relative;background:var(--paper);padding-top:3rem}
+  .plant{grid-template-columns:1fr}
+  .plant-photo{position:relative;top:auto}
+  .plant-photo .pic{height:68svh;min-height:0}
+  .state-head .india{max-width:420px}
+  .region-list a{grid-template-columns:1fr;gap:1.1rem}
+}
+@media (max-width:640px){
+  .hero h1{font-size:clamp(3.8rem,20.5vw,6.5rem)}
+  .wheel{width:128vw;margin:1.5rem 0 -16vw 2vw}
+  .wheel-month text{font-size:36px}
+  .wheel-photo p{inset-inline:15%;bottom:15%}
+  .wheel-photo .hindi{display:none}
+  .wheel-photo strong{margin:0;font-size:1.35rem}
+  .wheel-photo span:last-child{font-size:.875rem;line-height:1.2}
+  .plates{height:480px;overflow-x:auto;scroll-snap-type:x proximity;padding-inline:1.125rem;scroll-padding-left:1.125rem}
+  .plates li{flex:0 0 72%;scroll-snap-align:start}
+  .plates .plate-name,.plates .hindi{padding-inline:0}
+  .search-list{grid-template-columns:1fr}
+  .search-list small{display:none}
+  .plant-year{grid-template-columns:1fr}
+  .dial{max-width:270px;margin-inline:auto}
+  .cards .pic{aspect-ratio:4/5}
+  .cards strong,.cards.six strong{font-size:1.3rem}
+  .field-band img{height:88svh;object-position:50% 60%}
+  .night .state-names{columns:2;column-gap:1.25rem}
+}
+
+/* Pages dissolve into each other, and a plant's photo grows into its page. */
+@view-transition{navigation:auto}
+::view-transition-group(plant-photo){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
